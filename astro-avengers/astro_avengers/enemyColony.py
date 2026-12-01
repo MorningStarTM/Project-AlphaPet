@@ -131,7 +131,6 @@ class DiamondHead:
         # Handle movement on the x-axis to track the player
         self.rect.x += (self.player.rect.centerx - self.rect.centerx) * 0.05  # Smoothly track player x-axis
 
-        print(f"Health : {self.health}")
         if self.health <= 0 and not self.is_dead:
             print("Died")
             self.trigger_explosion()

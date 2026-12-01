@@ -38,9 +38,6 @@ class PetBullet(pygame.sprite.Sprite):
         self.x += self.speed * math.cos(radians)
         self.y -= self.speed * math.sin(radians)
         self.rect.center = (self.x, self.y)
-        
-        # Debug print to check bullet position
-        print(f"Bullet position: {self.rect.center}")
 
         if not (0 <= self.rect.x <= SCREEN_WIDTH and 0 <= self.rect.y <= SCREEN_HEIGHT):
             self.kill()

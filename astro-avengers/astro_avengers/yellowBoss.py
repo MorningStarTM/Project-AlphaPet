@@ -87,7 +87,6 @@ class YellowBoss:
 
         # Handle vibration wave attack
         """self.vibration_timer += 1
-        print(self.vibration_timer)
         if self.vibration_timer >= self.vibration_interval:
             self.activate_vibration_wave()"""
         
@@ -315,7 +314,7 @@ class ProtectorShip:
             self.shoot_timer = 0
 
         # Update bullets
-        for bullet in self.bullets:
+        for bullet in list(self.bullets):
             bullet.update()
             if bullet.rect.bottom < 0:
                 self.bullets.remove(bullet)

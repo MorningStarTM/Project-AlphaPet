@@ -67,24 +67,21 @@ class Ammunition:
 
 
 def check_gla_collisions(player:Player, pet:NewPet, shields, lives, ammunitions):
-    for shield in shields:
+    # Iterate over copies: removing from the list being iterated skips items.
+    for shield in shields[:]:
         if player.rect.colliderect(shield.rect) or pet.rect.colliderect(shield.rect):
             player.shield = 400
             shields.remove(shield)
-    
-    for life in lives:
+
+    for life in lives[:]:
         if player.rect.colliderect(life.rect) or pet.rect.colliderect(life.rect):
-            if player.health != 100:
-                player.health += 20
-                pet.health += 5
-                lives.remove(life)
-            if player.health > 100 or pet.health > 100:
-                player.health = 100
-                pet.health = 100
-    
-    for ammunition in ammunitions:
+            if player.health >= 100 and pet.health >= 100:
+                continue  # nothing to heal, leave the pickup on the field
+            player.health = min(player.health + 20, 100)
+            pet.health = min(pet.health + 5, 100)
+            lives.remove(life)
+
+    for ammunition in ammunitions[:]:
         if player.rect.colliderect(ammunition.rect) or pet.rect.colliderect(ammunition.rect):
             player.missile_count += 5
             ammunitions.remove(ammunition)
-
-    

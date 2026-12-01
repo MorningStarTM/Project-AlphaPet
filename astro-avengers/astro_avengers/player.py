@@ -73,37 +73,34 @@ class Player:
     def cycle_bullet_type(self):
         """Cycles through available bullet types"""
         self.bullet_type = (self.bullet_type + 1) % 3  # Assuming 3 types: normal, double, golden
-        print(self.bullet_type)
 
     def cycle_missile_type(self):
         """Cycles through available bullet types"""
         self.missile_type = (self.missile_type + 1) % 2  
-        print(self.missile_type)
 
 
     
     def update(self):
 
+        # Iterate over copies: removing from the list being iterated skips items.
         # Update bullets
-        for bullet in self.bullets:
+        for bullet in self.bullets[:]:
             bullet.update()
             if bullet.rect.bottom < 0:
                 self.bullets.remove(bullet)
-        
+
         # Update missiles
-        for missile in self.missiles:
+        for missile in self.missiles[:]:
             missile.update()
             if missile.rect.bottom < 0:
                 self.missiles.remove(missile)
 
-        
-        for h_missile in self.home_missiles:
+        for h_missile in self.home_missiles[:]:
             h_missile.update()
             if h_missile.rect.bottom < 0:
                 self.home_missiles.remove(h_missile)
 
-        
-        for nuclear in self.nuclear:
+        for nuclear in self.nuclear[:]:
             nuclear.update()
             if nuclear.rect.bottom < 0:
                 self.nuclear.remove(nuclear)

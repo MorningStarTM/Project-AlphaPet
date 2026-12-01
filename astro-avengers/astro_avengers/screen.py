@@ -24,7 +24,7 @@ pygame.init()
 
 
 # Load the background image
-BACKGROUND_IMAGE = pygame.image.load("astro_avengers\\assets\\screen\\Black_Wallpaper.jpg")
+BACKGROUND_IMAGE = pygame.image.load(asset("screen", "Black_Wallpaper.jpg"))
 
 class Screen:
     def __init__(self):
@@ -32,7 +32,7 @@ class Screen:
         pygame.display.set_caption("Astro Avenger")
         
         # Load the background image and create a flipped version
-        self.bg_image = pygame.image.load("astro_avengers\\assets\\screen\\Black_Wallpaper.jpg")
+        self.bg_image = pygame.image.load(asset("screen", "Black_Wallpaper.jpg"))
         self.bg_flipped = pygame.transform.flip(self.bg_image, False, True)
         
         # Initialize background positions
@@ -589,13 +589,13 @@ def main5():
         enemy_group.update()  # Update enemy group
         
         # Check for collisions
-        for bullet in player.bullets:
+        for bullet in player.bullets[:]:
             for enemy in enemy_group.enemies:
                 if enemy.collide(bullet):
                     player.bullets.remove(bullet)
                     break
         
-        for missile in player.missiles:
+        for missile in player.missiles[:]:
             for enemy in enemy_group.enemies:
                 if enemy.collide(missile):
                     player.missiles.remove(missile)

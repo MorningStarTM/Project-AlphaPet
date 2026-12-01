@@ -202,7 +202,9 @@ def collect_active_targets(enemy_manager):
 def reset_game():
     screen = Screen()
     player = Player()
-    pet = NewPet()
+    # Player owns the pet; enemies target player.pet, so reuse that same
+    # instance instead of creating a second, untargeted one.
+    pet = player.pet
     enemy_manager = EnemyManager(player)
     gla_timer = GLATimer()
     return screen, player, pet, enemy_manager, gla_timer

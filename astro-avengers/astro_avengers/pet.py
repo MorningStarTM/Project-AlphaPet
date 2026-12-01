@@ -41,7 +41,12 @@ class NewPet(pygame.sprite.Sprite):
         self.shield_thickness = 8  # Thickness of the shield
         self.shield_bar_full = 100  # The full state of the shield's time bar
         self.shield_bar = self.shield_bar_full  # Current state of the shield's time bar
-        self.shield_toggle = False  
+        self.shield_toggle = False
+
+        # SHOOT is a held bit in the action vector, so without a cooldown a
+        # policy (or a human holding the key) emits one bullet every frame.
+        self.shoot_delay = 6      # frames between shots
+        self.shoot_cooldown = 0
 
     def rotate(self, left=False, right=False):
         if left:
@@ -84,7 +89,6 @@ class NewPet(pygame.sprite.Sprite):
             self.shield_active = not self.shield_active
             if self.shield_active:
                 self.shield_timer = 0  # Reset the shield timer when activated
-            print("Shield active:", self.shield_active)
 
 
     def activate_shield(self):
@@ -121,7 +125,6 @@ class NewPet(pygame.sprite.Sprite):
                 for bullet in enemy.bullets[:]:
                     if shield_rect.colliderect(bullet.rect):
                         enemy.bullets.remove(bullet)
-                        print("Bullet hit the shield!")
 
 
 
@@ -324,7 +327,7 @@ class NewPet(pygame.sprite.Sprite):
 
     def handle_enemy_laser_collision_(self, enemy_lasers):
         """Handle enemy lasers colliding with the shield."""
-        for laser in enemy_lasers:
+        for laser in list(enemy_lasers):
             laser_start = laser.start_pos  # Starting point of the laser
             laser_end = laser.end_pos  # Current end point of the laser
 
@@ -373,9 +376,11 @@ class NewPet(pygame.sprite.Sprite):
         self.move()
 
     def shoot(self):
-        bullet = PetBullet(self.x, self.y, self.angle)
-        self.bullets.add(bullet)
-        print("Bullet shot!")  # Debug print
+        if self.shoot_cooldown > 0:
+            return False
+        self.bullets.add(PetBullet(self.x, self.y, self.angle))
+        self.shoot_cooldown = self.shoot_delay
+        return True
 
     def update_bullets(self):
         self.bullets.update()
@@ -388,6 +393,9 @@ class NewPet(pygame.sprite.Sprite):
     def update(self):
         self.update_bullets()
         self.update_shield()
+
+        if self.shoot_cooldown > 0:
+            self.shoot_cooldown -= 1
 
         if not self.laser_active and self.laser_bar < self.laser_bar_full:
             self.laser_bar += self.laser_recovery_rate

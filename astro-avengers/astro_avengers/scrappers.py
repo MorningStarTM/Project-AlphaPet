@@ -255,7 +255,7 @@ class ScrapperGroup:
         self.manage_spawn()  # Manage enemy spawning
         
         self.enemies = [e for e in self.enemies if e.health > 0]
-        for enemy in self.enemies:
+        for enemy in self.enemies[:]:
             enemy.update()
             # Check if enemy is off-screen
             if enemy.rect.top > SCREEN_HEIGHT and not enemy.is_dead:

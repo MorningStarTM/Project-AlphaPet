@@ -1,5 +1,6 @@
 import random
 import pygame
+from astro_avengers.const import SCREEN_HEIGHT
 from astro_avengers.gla import Shield, Life, Ammunition
 
 
@@ -36,14 +37,14 @@ class GLATimer:
             self.ammunitions.append(Ammunition())
             self.ammunition_timer = 0
 
-        # Update positions
-        for shield in self.shields:
-            shield.update()
-        for life in self.lives:
-            life.update()
-        for ammunition in self.ammunitions:
-            ammunition.update()
-            
+        # Update positions and drop anything that left the screen,
+        # otherwise these lists grow without bound over a long episode.
+        for items in (self.shields, self.lives, self.ammunitions):
+            for item in items[:]:
+                item.update()
+                if item.rect.top > SCREEN_HEIGHT:
+                    items.remove(item)
+
 
     def draw(self, screen):
         for shield in self.shields:

@@ -55,7 +55,7 @@ class Doubler:
         self.rotate(self.angle - math.pi / 2)
         
         # Update bullets
-        for bullet in self.bullets:
+        for bullet in list(self.bullets):
             bullet.update()
             if bullet.rect.bottom < 0:
                 self.bullets.remove(bullet)
@@ -191,9 +191,8 @@ class DoublerGroup:
 
     def update(self):
         dead_count = len(self.enemies)
-        print(dead_count)
         self.manage_spawn()  # Manage enemy spawning
-        for enemy in self.enemies:
+        for enemy in self.enemies[:]:
             enemy.update()
             # Check if enemy is off-screen
             if enemy.rect.top > SCREEN_HEIGHT and not enemy.is_dead:
